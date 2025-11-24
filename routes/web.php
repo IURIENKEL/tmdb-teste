@@ -1,0 +1,11 @@
+<?php
+
+use App\Http\Controllers\MovieController;
+use Illuminate\Support\Facades\Route;
+
+Route::get('/', function () {
+    return view('welcome');
+});
+
+Route::get('/', [MovieController::class, 'search'])->name('movies.search');
+Route::get('/movie/{id}', [MovieController::class, 'show'])->name('movies.show');
